@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hub · Perfis</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://compinst.netlify.app; connect-src 'self' https://bjzmlvsskhfrkvblvsjj.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://compinst.netlify.app https://categanim.netlify.app; connect-src 'self' https://bjzmlvsskhfrkvblvsjj.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -910,6 +909,73 @@
   }
   .app-body, header { position: relative; z-index: 1; }
   .resumo-broto { float: right; margin: -4px 0 0 8px; }
+
+  /* ===== Layout: sessões mais estreitas, laterais mais largas ===== */
+  @media (min-width: 1081px) {
+    .app-body { max-width: 1180px; gap: 44px; }
+    #detail-view main { max-width: 500px; flex: 1 1 440px; }
+    .detail-side { flex: 0 0 440px; }
+    #home-view main { max-width: 600px; flex: 1 1 540px; }
+    #home-view .side-deco { flex: 0 0 300px; }
+  }
+  .site-choices { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+
+  /* ===== Pop-up do link gerado ===== */
+  #detalhe-generated-link { display: none !important; }
+  .link-modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999998;
+    align-items: center; justify-content: center; padding: 24px;
+    background: rgba(74,67,53,0.38);
+  }
+  .link-modal-overlay.open { display: flex; }
+  .link-modal {
+    width: min(480px, 100%);
+    background: var(--panel);
+    border: 2px solid var(--accent-dark);
+    border-radius: 10px;
+    box-shadow: 5px 5px 0 rgba(92,118,84,0.35);
+    overflow: hidden;
+    animation: popin .22s steps(5) 1;
+  }
+  @keyframes popin { 0%{transform:scale(.82);opacity:0} 100%{transform:scale(1);opacity:1} }
+  .link-modal-titlebar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fdfaf2; font-family: var(--title-font); font-size: 15px;
+  }
+  .link-modal-titlebar button {
+    border: 2px solid rgba(253,250,242,.8); background: transparent; color: #fdfaf2;
+    width: 28px; height: 28px; line-height: 1; border-radius: 5px;
+    font-size: 20px; cursor: pointer; padding: 0;
+  }
+  .link-modal-titlebar button:hover { background: rgba(253,250,242,.2); }
+  .link-modal-body { padding: 22px 24px 24px; }
+  .lm-for { margin: 0 0 2px; font-size: 15.5px; color: var(--ink-soft); }
+  .lm-test { margin: 0 0 16px; font-family: var(--title-font); font-size: 18px; color: var(--accent-dark); }
+  .lm-link {
+    background: var(--accent-soft); border: 2px dashed var(--accent);
+    border-radius: 8px; padding: 12px 14px;
+    font-size: 14.5px; word-break: break-all; color: var(--ink);
+    user-select: all;
+  }
+  .lm-actions { margin-top: 16px; }
+  .lm-copy { width: 100%; margin: 0; padding: 12px; font-size: 17px; box-shadow: 0 3px 0 var(--accent-dark); }
+  .lm-status { margin: 6px 0; font-size: 17px; text-align: center; color: var(--ink-soft); }
+  .lm-erro { color: var(--danger); }
+
+  /* ===== Atalhos discretos (home) ===== */
+  .atalhos { display: flex; flex-direction: column; gap: 2px; margin: 0 0 20px; padding: 0 4px; }
+  .atalhos-label { font-family: var(--title-font); font-size: 12px; letter-spacing: .5px; color: var(--ink-soft); opacity: .8; margin-bottom: 2px; }
+  .atalho {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 8px; border-radius: 6px;
+    font-size: 15px; color: var(--ink-soft); text-decoration: none;
+    transition: background .12s ease, color .12s ease, transform .12s ease;
+  }
+  .atalho svg { flex-shrink: 0; }
+  .atalho:hover { background: var(--accent-soft); color: var(--accent-dark); transform: translateX(2px); }
+  .atalho:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -1093,6 +1159,11 @@
         </div>
       </div>
     </div>
+    <div class="atalhos" aria-label="Atalhos">
+      <span class="atalhos-label">atalhos</span>
+      <a class="atalho" href="https://livrodeestimulos.netlify.app/" target="_blank" rel="noopener noreferrer"><svg width='22' height='22' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='1' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='8' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='2' width='1' height='1' fill='#5c7654'/><rect x='5' y='2' width='1' height='1' fill='#e4ead9'/><rect x='6' y='2' width='1' height='1' fill='#e4ead9'/><rect x='7' y='2' width='1' height='1' fill='#e4ead9'/><rect x='8' y='2' width='1' height='1' fill='#e4ead9'/><rect x='9' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#e4ead9'/><rect x='6' y='3' width='1' height='1' fill='#5c7654'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='8' y='3' width='1' height='1' fill='#e4ead9'/><rect x='9' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='4' width='1' height='1' fill='#5c7654'/><rect x='5' y='4' width='1' height='1' fill='#e4ead9'/><rect x='6' y='4' width='1' height='1' fill='#e4ead9'/><rect x='7' y='4' width='1' height='1' fill='#e4ead9'/><rect x='8' y='4' width='1' height='1' fill='#e4ead9'/><rect x='9' y='4' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#7c9473'/><rect x='3' y='5' width='1' height='1' fill='#7c9473'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#e4ead9'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='7' y='5' width='1' height='1' fill='#5c7654'/><rect x='8' y='5' width='1' height='1' fill='#e4ead9'/><rect x='9' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#7c9473'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#e4ead9'/><rect x='6' y='6' width='1' height='1' fill='#e4ead9'/><rect x='7' y='6' width='1' height='1' fill='#e4ead9'/><rect x='8' y='6' width='1' height='1' fill='#e4ead9'/><rect x='9' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#5c7654'/><rect x='4' y='7' width='1' height='1' fill='#5c7654'/><rect x='5' y='7' width='1' height='1' fill='#5c7654'/><rect x='6' y='7' width='1' height='1' fill='#5c7654'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/></svg><span>Livro de Estímulos</span></a>
+      <a class="atalho" href="https://livrodeestimulosad.netlify.app/" target="_blank" rel="noopener noreferrer"><svg width='22' height='22' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='1' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='8' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#b5654f'/><rect x='3' y='2' width='1' height='1' fill='#b5654f'/><rect x='4' y='2' width='1' height='1' fill='#5c7654'/><rect x='5' y='2' width='1' height='1' fill='#e4ead9'/><rect x='6' y='2' width='1' height='1' fill='#e4ead9'/><rect x='7' y='2' width='1' height='1' fill='#e4ead9'/><rect x='8' y='2' width='1' height='1' fill='#e4ead9'/><rect x='9' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#b5654f'/><rect x='3' y='3' width='1' height='1' fill='#b5654f'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#e4ead9'/><rect x='6' y='3' width='1' height='1' fill='#5c7654'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='8' y='3' width='1' height='1' fill='#e4ead9'/><rect x='9' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='4' width='1' height='1' fill='#5c7654'/><rect x='5' y='4' width='1' height='1' fill='#e4ead9'/><rect x='6' y='4' width='1' height='1' fill='#e4ead9'/><rect x='7' y='4' width='1' height='1' fill='#e4ead9'/><rect x='8' y='4' width='1' height='1' fill='#e4ead9'/><rect x='9' y='4' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#7c9473'/><rect x='3' y='5' width='1' height='1' fill='#7c9473'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#e4ead9'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='7' y='5' width='1' height='1' fill='#5c7654'/><rect x='8' y='5' width='1' height='1' fill='#e4ead9'/><rect x='9' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#7c9473'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#e4ead9'/><rect x='6' y='6' width='1' height='1' fill='#e4ead9'/><rect x='7' y='6' width='1' height='1' fill='#e4ead9'/><rect x='8' y='6' width='1' height='1' fill='#e4ead9'/><rect x='9' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#5c7654'/><rect x='4' y='7' width='1' height='1' fill='#5c7654'/><rect x='5' y='7' width='1' height='1' fill='#5c7654'/><rect x='6' y='7' width='1' height='1' fill='#5c7654'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/></svg><span>Livro · Adulto</span></a>
+    </div>
     <div class="deco-window">
       <div class="deco-titlebar">
         <span>hub.ini</span>
@@ -1153,6 +1224,7 @@
         <button id="detalhe-site-adf" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='1' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='2' width='1' height='1' fill='#5c7654'/><rect x='6' y='2' width='1' height='1' fill='#5c7654'/><rect x='7' y='2' width='1' height='1' fill='#5c7654'/><rect x='8' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='6' y='3' width='1' height='1' fill='#5c7654'/><rect x='7' y='3' width='1' height='1' fill='#7c9473'/><rect x='8' y='3' width='1' height='1' fill='#7c9473'/><rect x='9' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='4' width='1' height='1' fill='#5c7654'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='7' y='4' width='1' height='1' fill='#7c9473'/><rect x='8' y='4' width='1' height='1' fill='#7c9473'/><rect x='9' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#5c7654'/><rect x='3' y='5' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='7' y='5' width='1' height='1' fill='#5c7654'/><rect x='8' y='5' width='1' height='1' fill='#5c7654'/><rect x='9' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#5c7654'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='8' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Arranjo de Figuras</span></button>
         <button id="detalhe-site-ao" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#5c7654'/><rect x='3' y='2' width='1' height='1' fill='#7c9473'/><rect x='4' y='2' width='1' height='1' fill='#7c9473'/><rect x='5' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#5c7654'/><rect x='3' y='3' width='1' height='1' fill='#7c9473'/><rect x='4' y='3' width='1' height='1' fill='#7c9473'/><rect x='5' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#7c9473'/><rect x='3' y='4' width='1' height='1' fill='#7c9473'/><rect x='4' y='4' width='1' height='1' fill='#7c9473'/><rect x='5' y='4' width='1' height='1' fill='#7c9473'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='7' y='4' width='1' height='1' fill='#5c7654'/><rect x='8' y='4' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#7c9473'/><rect x='3' y='5' width='1' height='1' fill='#7c9473'/><rect x='4' y='5' width='1' height='1' fill='#7c9473'/><rect x='5' y='5' width='1' height='1' fill='#7c9473'/><rect x='6' y='5' width='1' height='1' fill='#7c9473'/><rect x='7' y='5' width='1' height='1' fill='#7c9473'/><rect x='8' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#7c9473'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#7c9473'/><rect x='6' y='6' width='1' height='1' fill='#7c9473'/><rect x='7' y='6' width='1' height='1' fill='#7c9473'/><rect x='8' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#7c9473'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='6' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#7c9473'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#5c7654'/><rect x='7' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Armar Objetos</span></button>
         <button id="detalhe-site-hanoi-a" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='2' width='1' height='1' fill='#5c7654'/><rect x='4' y='2' width='1' height='1' fill='#7c9473'/><rect x='5' y='2' width='1' height='1' fill='#7c9473'/><rect x='6' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#5c7654'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='5' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#7c9473'/><rect x='3' y='4' width='1' height='1' fill='#7c9473'/><rect x='4' y='4' width='1' height='1' fill='#7c9473'/><rect x='5' y='4' width='1' height='1' fill='#7c9473'/><rect x='6' y='4' width='1' height='1' fill='#7c9473'/><rect x='7' y='4' width='1' height='1' fill='#7c9473'/><rect x='8' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#5c7654'/><rect x='4' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#5c7654'/><rect x='6' y='6' width='1' height='1' fill='#5c7654'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#b5654f'/><rect x='4' y='7' width='1' height='1' fill='#b5654f'/><rect x='5' y='7' width='1' height='1' fill='#b5654f'/><rect x='6' y='7' width='1' height='1' fill='#b5654f'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/><rect x='1' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#5c7654'/><rect x='7' y='8' width='1' height='1' fill='#5c7654'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Torre de Hanói</span></button>
+        <button id="detalhe-site-agrup-a" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='2' width='1' height='1' fill='#5c7654'/><rect x='5' y='2' width='1' height='1' fill='#5c7654'/><rect x='6' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='8' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#5c7654'/><rect x='6' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='8' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='7' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='5' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#7c9473'/><rect x='6' y='6' width='1' height='1' fill='#7c9473'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#7c9473'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='6' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#7c9473'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='1' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#7c9473'/><rect x='3' y='8' width='1' height='1' fill='#7c9473'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#7c9473'/><rect x='7' y='8' width='1' height='1' fill='#7c9473'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='9' width='1' height='1' fill='#5c7654'/><rect x='3' y='9' width='1' height='1' fill='#5c7654'/><rect x='4' y='9' width='1' height='1' fill='#5c7654'/><rect x='5' y='9' width='1' height='1' fill='#5c7654'/><rect x='6' y='9' width='1' height='1' fill='#5c7654'/><rect x='7' y='9' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Classificando animais</span></button>
         <button id="detalhe-site-memcenas" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='1' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='8' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e4ead9'/><rect x='3' y='2' width='1' height='1' fill='#e4ead9'/><rect x='4' y='2' width='1' height='1' fill='#e4ead9'/><rect x='5' y='2' width='1' height='1' fill='#e4ead9'/><rect x='6' y='2' width='1' height='1' fill='#e4ead9'/><rect x='7' y='2' width='1' height='1' fill='#e4ead9'/><rect x='8' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e4ead9'/><rect x='3' y='3' width='1' height='1' fill='#7c9473'/><rect x='5' y='3' width='1' height='1' fill='#e4ead9'/><rect x='6' y='3' width='1' height='1' fill='#e4ead9'/><rect x='8' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#e4ead9'/><rect x='3' y='4' width='1' height='1' fill='#e4ead9'/><rect x='5' y='4' width='1' height='1' fill='#e4ead9'/><rect x='6' y='4' width='1' height='1' fill='#e4ead9'/><rect x='8' y='4' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#e4ead9'/><rect x='4' y='5' width='1' height='1' fill='#7c9473'/><rect x='5' y='5' width='1' height='1' fill='#7c9473'/><rect x='7' y='5' width='1' height='1' fill='#e4ead9'/><rect x='8' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#7c9473'/><rect x='6' y='6' width='1' height='1' fill='#7c9473'/><rect x='8' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#7c9473'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='6' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#7c9473'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='1' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#5c7654'/><rect x='7' y='8' width='1' height='1' fill='#5c7654'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Memória para Cenas</span></button>
       </div>
       <div class="site-choices" id="site-choices-crianca" style="display:none;">
@@ -1160,10 +1232,20 @@
         <button id="detalhe-site-spanvisuo" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='1' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#7c9473'/><rect x='3' y='2' width='1' height='1' fill='#5c7654'/><rect x='5' y='2' width='1' height='1' fill='#5c7654'/><rect x='6' y='2' width='1' height='1' fill='#e4ead9'/><rect x='7' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#5c7654'/><rect x='3' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#5c7654'/><rect x='6' y='3' width='1' height='1' fill='#5c7654'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#5c7654'/><rect x='3' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='7' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#e4ead9'/><rect x='3' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#5c7654'/><rect x='6' y='6' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#5c7654'/><rect x='5' y='7' width='1' height='1' fill='#5c7654'/><rect x='6' y='7' width='1' height='1' fill='#5c7654'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Span Visuoespacial</span></button>
         <button id="detalhe-site-adfwnv" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='5' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='3' width='1' height='1' fill='#5c7654'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='3' width='1' height='1' fill='#5c7654'/><rect x='8' y='3' width='1' height='1' fill='#5c7654'/><rect x='9' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='4' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='4' width='1' height='1' fill='#e3aeb0'/><rect x='5' y='4' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='8' y='4' width='1' height='1' fill='#5c7654'/><rect x='9' y='4' width='1' height='1' fill='#7c9473'/><rect x='2' y='5' width='1' height='1' fill='#5c7654'/><rect x='3' y='5' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='7' y='5' width='1' height='1' fill='#5c7654'/><rect x='8' y='5' width='1' height='1' fill='#7c9473'/><rect x='9' y='5' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#5c7654'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='8' y='6' width='1' height='1' fill='#7c9473'/><rect x='9' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#5c7654'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#5c7654'/><rect x='7' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Arranjo de Figuras (WNV)</span></button>
         <button id="detalhe-site-compinst" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='2' y='0' width='1' height='1' fill='#5c7654'/><rect x='7' y='0' width='1' height='1' fill='#5c7654'/><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#7c9473'/><rect x='6' y='1' width='1' height='1' fill='#7c9473'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#5c7654'/><rect x='3' y='2' width='1' height='1' fill='#7c9473'/><rect x='6' y='2' width='1' height='1' fill='#7c9473'/><rect x='7' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#5c7654'/><rect x='3' y='3' width='1' height='1' fill='#7c9473'/><rect x='6' y='3' width='1' height='1' fill='#7c9473'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='4' width='1' height='1' fill='#5c7654'/><rect x='5' y='4' width='1' height='1' fill='#5c7654'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='7' y='4' width='1' height='1' fill='#5c7654'/><rect x='1' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='5' width='1' height='1' fill='#7c9473'/><rect x='3' y='5' width='1' height='1' fill='#7c9473'/><rect x='4' y='5' width='1' height='1' fill='#7c9473'/><rect x='5' y='5' width='1' height='1' fill='#7c9473'/><rect x='6' y='5' width='1' height='1' fill='#7c9473'/><rect x='7' y='5' width='1' height='1' fill='#7c9473'/><rect x='8' y='5' width='1' height='1' fill='#5c7654'/><rect x='1' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#7c9473'/><rect x='3' y='6' width='1' height='1' fill='#5c7654'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#7c9473'/><rect x='6' y='6' width='1' height='1' fill='#5c7654'/><rect x='7' y='6' width='1' height='1' fill='#7c9473'/><rect x='8' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#7c9473'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='6' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#7c9473'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#7c9473'/><rect x='4' y='8' width='1' height='1' fill='#e3aeb0'/><rect x='5' y='8' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='8' width='1' height='1' fill='#7c9473'/><rect x='7' y='8' width='1' height='1' fill='#7c9473'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='9' width='1' height='1' fill='#5c7654'/><rect x='4' y='9' width='1' height='1' fill='#5c7654'/><rect x='5' y='9' width='1' height='1' fill='#5c7654'/><rect x='6' y='9' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Compreendendo Instruções</span></button>
+        <button id="detalhe-site-agrup" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='2' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='1' width='1' height='1' fill='#5c7654'/><rect x='6' y='1' width='1' height='1' fill='#5c7654'/><rect x='7' y='1' width='1' height='1' fill='#5c7654'/><rect x='1' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='2' width='1' height='1' fill='#5c7654'/><rect x='5' y='2' width='1' height='1' fill='#5c7654'/><rect x='6' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='2' width='1' height='1' fill='#e3aeb0'/><rect x='8' y='2' width='1' height='1' fill='#5c7654'/><rect x='1' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#5c7654'/><rect x='5' y='3' width='1' height='1' fill='#5c7654'/><rect x='6' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='8' y='3' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='4' width='1' height='1' fill='#5c7654'/><rect x='6' y='4' width='1' height='1' fill='#5c7654'/><rect x='7' y='4' width='1' height='1' fill='#5c7654'/><rect x='3' y='5' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='6' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#7c9473'/><rect x='4' y='6' width='1' height='1' fill='#7c9473'/><rect x='5' y='6' width='1' height='1' fill='#7c9473'/><rect x='6' y='6' width='1' height='1' fill='#7c9473'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='1' y='7' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#7c9473'/><rect x='3' y='7' width='1' height='1' fill='#7c9473'/><rect x='4' y='7' width='1' height='1' fill='#7c9473'/><rect x='5' y='7' width='1' height='1' fill='#7c9473'/><rect x='6' y='7' width='1' height='1' fill='#7c9473'/><rect x='7' y='7' width='1' height='1' fill='#7c9473'/><rect x='8' y='7' width='1' height='1' fill='#5c7654'/><rect x='1' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#7c9473'/><rect x='3' y='8' width='1' height='1' fill='#7c9473'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#7c9473'/><rect x='7' y='8' width='1' height='1' fill='#7c9473'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='9' width='1' height='1' fill='#5c7654'/><rect x='3' y='9' width='1' height='1' fill='#5c7654'/><rect x='4' y='9' width='1' height='1' fill='#5c7654'/><rect x='5' y='9' width='1' height='1' fill='#5c7654'/><rect x='6' y='9' width='1' height='1' fill='#5c7654'/><rect x='7' y='9' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Classificando animais</span></button>
         <button id="detalhe-site-hanoi" class="desk-icon"><span class="ic"><svg width='50' height='50' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' style='image-rendering:pixelated' aria-hidden='true'><rect x='4' y='1' width='1' height='1' fill='#5c7654'/><rect x='5' y='1' width='1' height='1' fill='#5c7654'/><rect x='3' y='2' width='1' height='1' fill='#5c7654'/><rect x='4' y='2' width='1' height='1' fill='#7c9473'/><rect x='5' y='2' width='1' height='1' fill='#7c9473'/><rect x='6' y='2' width='1' height='1' fill='#5c7654'/><rect x='2' y='3' width='1' height='1' fill='#5c7654'/><rect x='3' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='4' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='5' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='6' y='3' width='1' height='1' fill='#e3aeb0'/><rect x='7' y='3' width='1' height='1' fill='#5c7654'/><rect x='1' y='4' width='1' height='1' fill='#5c7654'/><rect x='2' y='4' width='1' height='1' fill='#7c9473'/><rect x='3' y='4' width='1' height='1' fill='#7c9473'/><rect x='4' y='4' width='1' height='1' fill='#7c9473'/><rect x='5' y='4' width='1' height='1' fill='#7c9473'/><rect x='6' y='4' width='1' height='1' fill='#7c9473'/><rect x='7' y='4' width='1' height='1' fill='#7c9473'/><rect x='8' y='4' width='1' height='1' fill='#5c7654'/><rect x='4' y='5' width='1' height='1' fill='#5c7654'/><rect x='5' y='5' width='1' height='1' fill='#5c7654'/><rect x='2' y='6' width='1' height='1' fill='#5c7654'/><rect x='3' y='6' width='1' height='1' fill='#5c7654'/><rect x='4' y='6' width='1' height='1' fill='#5c7654'/><rect x='5' y='6' width='1' height='1' fill='#5c7654'/><rect x='6' y='6' width='1' height='1' fill='#5c7654'/><rect x='7' y='6' width='1' height='1' fill='#5c7654'/><rect x='2' y='7' width='1' height='1' fill='#5c7654'/><rect x='3' y='7' width='1' height='1' fill='#b5654f'/><rect x='4' y='7' width='1' height='1' fill='#b5654f'/><rect x='5' y='7' width='1' height='1' fill='#b5654f'/><rect x='6' y='7' width='1' height='1' fill='#b5654f'/><rect x='7' y='7' width='1' height='1' fill='#5c7654'/><rect x='1' y='8' width='1' height='1' fill='#5c7654'/><rect x='2' y='8' width='1' height='1' fill='#5c7654'/><rect x='3' y='8' width='1' height='1' fill='#5c7654'/><rect x='4' y='8' width='1' height='1' fill='#5c7654'/><rect x='5' y='8' width='1' height='1' fill='#5c7654'/><rect x='6' y='8' width='1' height='1' fill='#5c7654'/><rect x='7' y='8' width='1' height='1' fill='#5c7654'/><rect x='8' y='8' width='1' height='1' fill='#5c7654'/></svg></span><span class="lb">Torre de Hanói</span></button>
       </div>
       <p class="section-sub" id="site-choices-sem-idade" style="display:none; margin-top:4px;">Informe a data de nascimento do perfil para liberar os testes.</p>
       <div class="generated-link" id="detalhe-generated-link"></div>
+      <div class="link-modal-overlay" id="link-modal-overlay">
+        <div class="link-modal" role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+          <div class="link-modal-titlebar">
+            <span id="link-modal-title">link.gerado</span>
+            <button type="button" id="link-modal-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="link-modal-body" id="link-modal-body"></div>
+        </div>
+      </div>
     </div>
 
     <a class="livro-grande" id="detalhe-livro-estimulos" href="https://livrodeestimulos.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Livro de Estímulos">
@@ -1575,6 +1657,7 @@
     if (p.genero) meta.push(capitalize(p.genero));
     document.getElementById('detalhe-nome').textContent = p.nome;
     document.getElementById('detalhe-meta').textContent = meta.join(' · ') || '—';
+    fecharLinkModal();
     document.getElementById('detalhe-generated-link').classList.remove('show');
     document.getElementById('detalhe-generated-link').innerHTML = '';
     atualizarTestesPorIdade(p);
@@ -1641,6 +1724,8 @@
   document.getElementById('detalhe-site-hanoi').addEventListener('click', () => gerarLinkDetalhe('hanoi'));
   document.getElementById('detalhe-site-hanoi-a').addEventListener('click', () => gerarLinkDetalhe('hanoi'));
   document.getElementById('detalhe-site-memcenas').addEventListener('click', () => gerarLinkDetalhe('memcenas'));
+  document.getElementById('detalhe-site-agrup').addEventListener('click', () => gerarLinkDetalhe('agrup'));
+  document.getElementById('detalhe-site-agrup-a').addEventListener('click', () => gerarLinkDetalhe('agrup'));
 
   const SITE_URLS = {
     cubos: 'https://cubosw.netlify.app/',
@@ -1651,15 +1736,28 @@
     adfwnv: 'https://adfwnv.netlify.app/',
     compinst: 'https://compinst.netlify.app/',
     hanoi: 'https://torredehanoiteste.netlify.app/',
-    memcenas: 'https://memcenaswraml.netlify.app/'
+    memcenas: 'https://memcenaswraml.netlify.app/',
+    agrup: 'https://categanim.netlify.app/'
   };
+
+  const LINK_NOMES = { cubos: 'Cubos', adf: 'Arranjo de Figuras', ao: 'Armar Objetos', jdneup: 'Janelas Digitais',
+    spanvisuo: 'Span Visuoespacial', adfwnv: 'Arranjo de Figuras (WNV)', compinst: 'Compreendendo Instruções' };
+
+  function mostrarLinkModal(html) {
+    document.getElementById('link-modal-body').innerHTML = html;
+    document.getElementById('link-modal-overlay').classList.add('open');
+  }
+  function fecharLinkModal() { document.getElementById('link-modal-overlay').classList.remove('open'); }
+  document.getElementById('link-modal-close').addEventListener('click', fecharLinkModal);
+  document.getElementById('link-modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'link-modal-overlay') fecharLinkModal();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharLinkModal(); });
 
   async function gerarLinkDetalhe(site) {
     if (!perfilAtual) return;
     const perfilId = perfilAtual.id;
-    const box = document.getElementById('detalhe-generated-link');
-    box.classList.add('show');
-    box.innerHTML = 'Gerando...';
+    mostrarLinkModal('<p class="lm-status">Gerando link...</p>');
 
     const token = crypto.randomUUID();
     const expiraEm = new Date(Date.now() + 90 * 60 * 1000).toISOString();
@@ -1672,7 +1770,7 @@
     });
 
     if (error) {
-      box.textContent = 'Erro ao gerar link. Tente novamente.';
+      mostrarLinkModal('<p class="lm-status lm-erro">Erro ao gerar link. Tente novamente.</p>');
       return;
     }
 
@@ -1683,15 +1781,22 @@
       if (idadeLink !== null) link += '&i=' + idadeLink;
     }
 
-    box.innerHTML = `
-      <div>${link}</div>
-      <button class="copy-btn" data-link="${link}">Copiar link</button>
+    const nomeTeste = (NOMES_TESTE[site] || LINK_NOMES[site] || capitalize(site));
+    mostrarLinkModal(`
+      <p class="lm-for">Link para <strong>${escapeHtml(perfilAtual ? perfilAtual.nome : '')}</strong></p>
+      <p class="lm-test">${escapeHtml(nomeTeste)}</p>
+      <div class="lm-link" id="lm-link-text"></div>
+      <div class="lm-actions">
+        <button type="button" class="copy-btn lm-copy" id="lm-copy-btn">Copiar link</button>
+      </div>
       <div class="expira-info">Expira em 1h30 · uso único</div>
-    `;
-    box.querySelector('.copy-btn').addEventListener('click', (e) => {
-      navigator.clipboard.writeText(e.target.dataset.link);
-      e.target.textContent = 'Copiado!';
-      setTimeout(() => { e.target.textContent = 'Copiar link'; }, 1500);
+    `);
+    document.getElementById('lm-link-text').textContent = link;
+    const copyBtn = document.getElementById('lm-copy-btn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(link);
+      copyBtn.textContent = 'Copiado!';
+      setTimeout(() => { copyBtn.textContent = 'Copiar link'; }, 1500);
     });
     carregarSessoesDetalhe(perfilId);
   }
@@ -1762,11 +1867,19 @@
     return `<div class="compinst-stage">${itensHtml}</div>${nota}`;
   }
 
+  function renderizarCardAgrup(etapaLabel, d) {
+    const BASE = SITE_URLS.agrup + 'imagens/carta_';
+    const grupo = arr => `<div style="display:flex;gap:4px;padding:4px;background:#f3ebdf;border-radius:8px">` +
+      (arr || []).map(n => n ? `<img src="${BASE}${n}.png" style="width:48px;height:48px;object-fit:contain">`
+                             : `<div style="width:48px;height:48px;border:1px dashed #b9ab9b;border-radius:6px"></div>`).join('') + `</div>`;
+    return `<div style="display:flex;flex-direction:column;gap:6px;align-items:center">${grupo(d && d.grupo1)}${grupo(d && d.grupo2)}</div>`;
+  }
+
   async function abrirResultadoCompinst(sessaoId, site) {
     const overlay = document.getElementById('modal-overlay');
     const grid = document.getElementById('prints-grid');
     const title = document.getElementById('modal-title');
-    title.textContent = 'Resultado — ' + capitalize(site);
+    title.textContent = 'Resultado — ' + (NOMES_TESTE[site] || capitalize(site));
     grid.innerHTML = '<div class="empty">Carregando...</div>';
     overlay.classList.add('open');
 
@@ -1794,7 +1907,7 @@
         const card = document.createElement('div');
         card.className = 'print-card';
         card.innerHTML = `
-          ${renderizarCardCompinst(p.etapa, p.dados_cubo)}
+          ${site === 'agrup' ? renderizarCardAgrup(p.etapa, p.dados_cubo) : renderizarCardCompinst(p.etapa, p.dados_cubo)}
           <div class="etapa-label">${escapeHtml(String(p.etapa))}</div>
         `;
         grid.appendChild(card);
@@ -1841,7 +1954,7 @@
         div.className = 'sessao-item';
         sessoesPorId[s.id] = s;
         const ehSequencia = s.site === 'jdneup' || s.site === 'spanvisuo';
-        const ehCompinst = s.site === 'compinst';
+        const ehCompinst = s.site === 'compinst' || s.site === 'agrup';
         const ehNovo = s.site === 'hanoi' || s.site === 'memcenas';
         const botaoResultado = ehNovo
           ? `<button class="ver-resultado-novo-btn" data-sessao="${s.id}">Ver resultado</button>`
@@ -1955,7 +2068,7 @@
     return resumo + linhas;
   }
 
-  const NOMES_TESTE = { hanoi: 'Torre de Hanói', memcenas: 'Memória para Cenas' };
+  const NOMES_TESTE = { hanoi: 'Torre de Hanói', memcenas: 'Memória para Cenas', agrup: 'Classificando animais' };
   const MEMCENAS_IMGS = {
     zoologico: 'memcenas/zoologico.jpg',
     sala_de_aula: 'memcenas/sala_de_aula.jpg',
